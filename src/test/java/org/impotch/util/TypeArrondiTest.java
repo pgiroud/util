@@ -15,13 +15,10 @@
  */
 package org.impotch.util;
 
-
-import java.math.BigDecimal;
-
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
+import java.math.BigDecimal;
+import org.junit.jupiter.api.Test;
 
 public class TypeArrondiTest {
 
@@ -77,7 +74,6 @@ public class TypeArrondiTest {
         // Arrondi de 12875.243 au 5 centimes supérieur
         testArrondi(TypeArrondi.VINGTIEME_SUP, "12875.243", "12875.25");
     }
-
 
     @Test
     public void arrondiCinqCentimesInferieures() {
@@ -152,9 +148,7 @@ public class TypeArrondiTest {
         testArrondi(TypeArrondi.CINQUANTE_UNITE_DECALE_VINGT_CINQ, "3299", "3275");
     }
 
-
     private void testArrondi(TypeArrondi typeArrondi, String valeur, String valeurAttendue) {
         assertThat(typeArrondi.arrondir(new BigDecimal(valeur))).isEqualTo(new BigDecimal(valeurAttendue));
     }
-
 }

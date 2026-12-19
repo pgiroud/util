@@ -14,16 +14,13 @@ package org.impotch.util;
  * You should have received a copy of the GNU General Public License
  * along with impotch/util.  If not, see <http://www.gnu.org/licenses/>.
  */
-
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
-
 import org.junit.jupiter.api.Test;
-
 
 public class InstanciationHashCodeBuilderTest {
 
@@ -48,7 +45,6 @@ public class InstanciationHashCodeBuilderTest {
     private void test(List<Parent> parents) {
         new HashSet<Parent>(parents);
     }
-
 
     private List<Parent> construireParents() {
         // Agir sur la taille et ne pas oublier d'augmenter la mémoire
@@ -106,7 +102,11 @@ public class InstanciationHashCodeBuilderTest {
         @Override
         public int hashCode() {
             if (hashCodeDynamique) {
-                return new HashCodeBuilder().add(nomPersonne1).add(nomPersonne2).add(enfants).hash();
+                return new HashCodeBuilder()
+                        .add(nomPersonne1)
+                        .add(nomPersonne2)
+                        .add(enfants)
+                        .hash();
             } else {
                 int result = HashCodeStatic.SEED;
                 result = HashCodeStatic.hash(result, nomPersonne1);
@@ -115,8 +115,6 @@ public class InstanciationHashCodeBuilderTest {
                 return result;
             }
         }
-
-
     }
 
     private class Enfant {
@@ -176,9 +174,9 @@ public class InstanciationHashCodeBuilderTest {
          */
         public static int hash(final int aSeed, final int aInt) {
             /*
-			 * Implementation Note Note that byte and short are handled by this
-			 * method, through implicit conversion.
-			 */
+             * Implementation Note Note that byte and short are handled by this
+             * method, through implicit conversion.
+             */
             return FirstTerm(aSeed) + aInt;
         }
 

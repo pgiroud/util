@@ -14,12 +14,11 @@ package org.impotch.util;
  * You should have received a copy of the GNU General Public License
  * along with impotch/util.  If not, see <http://www.gnu.org/licenses/>.
  */
-
 import java.lang.reflect.Array;
 
 /**
  * Construit un hashcode suivant l'algorithme décrit par Josh Bloch.
- * Typiquement, pour une classe 
+ * Typiquement, pour une classe
  * <pre>
  * 	public class Bareme {
  * 		private int annee;
@@ -34,7 +33,7 @@ import java.lang.reflect.Array;
  * </pre>
  *
  *
- * Attention, il ne s'agit pas ici de construire des fonctions de hachage cryptographique ! 
+ * Attention, il ne s'agit pas ici de construire des fonctions de hachage cryptographique !
  *
  */
 public class HashCodeBuilder {
@@ -55,12 +54,10 @@ public class HashCodeBuilder {
         hashcode = firstTerm;
     }
 
-
     private HashCodeBuilder increment(int value) {
         hashcode = multiplier * hashcode + value;
         return this;
     }
-
 
     public final HashCodeBuilder add(boolean value) {
         return increment(value ? 1 : 0);

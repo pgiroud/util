@@ -16,6 +16,8 @@
 
 package org.impotch.util;
 
+import static java.math.BigDecimal.ZERO;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
@@ -25,17 +27,13 @@ import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.Locale;
 
-import static java.math.BigDecimal.ZERO;
-
 public final class BigDecimalUtil {
 
     // *************************************************************
     // ******* CHAMPS STATIQUES
     // *************************************************************
 
-    private static final ThreadLocal<DecimalFormat> chFRTreadSafeFormat = ThreadLocal.withInitial(
-            BigDecimalUtil::get);
-
+    private static final ThreadLocal<DecimalFormat> chFRTreadSafeFormat = ThreadLocal.withInitial(BigDecimalUtil::get);
 
     // Ces choix sont arbitraires. 15 chiffres significatifs devraient être
     // suffisant dans la plupart des cas.
@@ -121,8 +119,7 @@ public final class BigDecimalUtil {
      *            Le nombre de chiffre avant la virgule.
      * @return La chaîne de caractère formatée.
      */
-    public static String formatRight(BigDecimal pNombre, NumberFormat pNf,
-                                     int pMaxNumberOfDigit) {
+    public static String formatRight(BigDecimal pNombre, NumberFormat pNf, int pMaxNumberOfDigit) {
         StringBuffer buf = new StringBuffer();
         FieldPosition fpos = new FieldPosition(NumberFormat.INTEGER_FIELD);
         pNf.format(pNombre, buf, fpos);
@@ -199,8 +196,7 @@ public final class BigDecimalUtil {
      *         strictement supérieur au second nombre, 0 si les deux nombres
      *         sont égaux et un entier strictement négatif dans les autres cas.
      */
-    public static int nullSafeCompare(BigDecimal pPremierNombre,
-                                      BigDecimal pSecondNombre) {
+    public static int nullSafeCompare(BigDecimal pPremierNombre, BigDecimal pSecondNombre) {
         if (pPremierNombre == pSecondNombre) {
             return 0;
         }
@@ -214,14 +210,14 @@ public final class BigDecimalUtil {
     }
 
     private static BigDecimal from(String nbre) {
-	try {
-	    DecimalFormat fmt = chFRTreadSafeFormat.get();
-	    return (BigDecimal)fmt.parse(nbre);
-	} catch (ParseException pe) {
-	    return new BigDecimal(nbre);
-	}
+        try {
+            DecimalFormat fmt = chFRTreadSafeFormat.get();
+            return (BigDecimal) fmt.parse(nbre);
+        } catch (ParseException pe) {
+            return new BigDecimal(nbre);
+        }
     }
-    
+
     /**
      * Cette méthode retourne un taux ou un nombre à partir de sa représentation.
      * Dans la représentation sont supportés les taux en % et les taux en pour mille.
@@ -236,12 +232,13 @@ public final class BigDecimalUtil {
         if (StringUtil.hasText(nombreOuTaux)) {
             if (-1 < nombreOuTaux.indexOf(POUR_MILLE)) {
                 multiplicateur = MULTIPLICATEUR_POUR_MILLE;
-                chaineDecimale = chaineDecimale.substring(0,
-                        nombreOuTaux.indexOf(POUR_MILLE)).trim();
+                chaineDecimale = chaineDecimale
+                        .substring(0, nombreOuTaux.indexOf(POUR_MILLE))
+                        .trim();
             } else if (-1 < nombreOuTaux.indexOf('%')) {
                 multiplicateur = MULTIPLICATEUR_POUR_CENT;
-                chaineDecimale = chaineDecimale.substring(0, nombreOuTaux.indexOf('%'))
-                        .trim();
+                chaineDecimale =
+                        chaineDecimale.substring(0, nombreOuTaux.indexOf('%')).trim();
             }
         }
         BigDecimal tauxBD = from(chaineDecimale);
@@ -282,9 +279,7 @@ public final class BigDecimalUtil {
         return format;
     }
 
-
-    private BigDecimalUtil() {
-    }
+    private BigDecimalUtil() {}
 
     private static DecimalFormat get() {
         DecimalFormat nf = new DecimalFormat("", new DecimalFormatSymbols(Locale.of("fr", "CH")));

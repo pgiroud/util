@@ -14,9 +14,7 @@ package org.impotch.util.math.integration;
  * You should have received a copy of the GNU General Public License
  * along with impotch/util.  If not, see <http://www.gnu.org/licenses/>.
  */
-
 import org.impotch.util.math.Fonction;
-
 
 public class IntegrationExacte implements MethodeIntegration {
 
@@ -26,10 +24,10 @@ public class IntegrationExacte implements MethodeIntegration {
     @Override
     public final double integre(Fonction f, double x1, double x2) {
         if (!(f instanceof Primitivable)) {
-            throw new IllegalArgumentException("Pour faire une intégration exacte, la fonction doit posséder une primitive");
+            throw new IllegalArgumentException(
+                    "Pour faire une intégration exacte, la fonction doit posséder une primitive");
         }
         Fonction primitive = ((Primitivable) f).getFonctionPrimitive();
         return primitive.valeur(x2) - primitive.valeur(x1);
     }
-
 }

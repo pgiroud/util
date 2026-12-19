@@ -14,7 +14,6 @@ package org.impotch.util;
  * You should have received a copy of the GNU General Public License
  * along with impotch/util.  If not, see <http://www.gnu.org/licenses/>.
  */
-
 import java.text.DecimalFormat;
 
 public class StringUtil {
@@ -78,16 +77,14 @@ public class StringUtil {
      *            Le nombre maximum de décimal
      * @return Le format
      */
-    public static DecimalFormat buildPourMilleFormat(int pNombreDecimalMaximum)
+    public static DecimalFormat buildPourMilleFormat(int pNombreDecimalMaximum) {
 
-    {
         StringBuffer buffer = new StringBuffer("###0.");
         int nbChiffreApresVirgule = pNombreDecimalMaximum - 3;
         for (int i = 0; i < nbChiffreApresVirgule; i++) {
             buffer.append('#');
         }
-        DecimalFormat format = new DecimalFormat(buffer.toString()
-                + ESPACE_INSECABLE + POUR_MILLE);
+        DecimalFormat format = new DecimalFormat(buffer.toString() + ESPACE_INSECABLE + POUR_MILLE);
         format.setDecimalSeparatorAlwaysShown(false);
         return format;
     }
@@ -99,6 +96,5 @@ public class StringUtil {
     /**
      * On rend le construteur privé pour ne pas permettre l'instanciation de la classe.
      */
-    private StringUtil() {
-    }
+    private StringUtil() {}
 }

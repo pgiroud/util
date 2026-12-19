@@ -24,7 +24,6 @@ import java.math.RoundingMode;
  */
 public enum TypeArrondi {
 
-
     /**************************************************/
     /***********Instances de l'énumération ************/
     /**************************************************/
@@ -82,7 +81,6 @@ public enum TypeArrondi {
      */
     VINGTIEME_SUP(BigDecimalUtil.CINQ_CENTIEMES, RoundingMode.UP, 2),
 
-
     /**
      * Arrondi au vintième le plus proche ce qui est équivalent à arrondi
      * aux cinq centièmes les plus proches. Par exemple
@@ -99,66 +97,55 @@ public enum TypeArrondi {
      */
     DIXIEME_INF(BigDecimalUtil.UN_DIXIEME_AVEC_2_DECIMALES, RoundingMode.DOWN, 2),
 
-
     /**
      * Arrondi au dixième supérieur
      */
     DIXIEME_SUP(BigDecimalUtil.UN_DIXIEME_AVEC_2_DECIMALES, RoundingMode.UP, 2),
-
 
     /**
      * Arrondi au dixième le plus proche.
      */
     DIXIEME_LE_PLUS_PROCHE(BigDecimalUtil.UN_DIXIEME_AVEC_2_DECIMALES, RoundingMode.HALF_UP, 2),
 
-
     /**
      * Arrondi à l’unité inférieure.
      */
     UNITE_INF(BigDecimalUtil.UN, RoundingMode.DOWN),
-
 
     /**
      * Arrondi à l’unité supérieure.
      */
     UNITE_SUP(BigDecimalUtil.UN, RoundingMode.UP),
 
-
     /**
      * Arrondi à l’unité la plus proche
      */
     UNITE_LA_PLUS_PROCHE(BigDecimalUtil.UN, RoundingMode.HALF_UP),
-
 
     /**
      * Arrondi à la dizaine inférieure
      */
     DIZAINE_INF(BigDecimalUtil.DIX, RoundingMode.DOWN),
 
-
     /**
      * Arrondi à la dizaine supérieure
      */
     DIZAINE_SUP(BigDecimalUtil.DIX, RoundingMode.UP),
-
 
     /**
      * Arrondi à la dizaine la plus proche.
      */
     DIZAINE_LA_PLUS_PROCHE(BigDecimalUtil.DIX, RoundingMode.HALF_UP),
 
-
     /**
      * Arrondi à la centaine inférieure
      */
     CENTAINE_INF(BigDecimalUtil.CENT, RoundingMode.DOWN),
 
-
     /**
      * Arrondi à la centaine supérieure
      */
     CENTAINE_SUP(BigDecimalUtil.CENT, RoundingMode.UP),
-
 
     /**
      * Arrondi à la centaine la plus proche.
@@ -170,21 +157,19 @@ public enum TypeArrondi {
      */
     MILLE_INF(BigDecimalUtil.MILLE, RoundingMode.DOWN),
 
-
     /**
      * Arrondi au millier supérieur
      */
     MILLE_SUP(BigDecimalUtil.MILLE, RoundingMode.UP),
-
 
     /**
      * Arrondi au millier le plus proche.
      */
     MILLE_LE_PLUS_PROCHE(BigDecimalUtil.MILLE, RoundingMode.HALF_UP),
 
-
     ///
-    /// Arrondi utilisé par l’Administration Fédérale des Contributions dans les barèmes IFD de l’impôt à la source (barème à tranche constante)
+    /// Arrondi utilisé par l’Administration Fédérale des Contributions dans les barèmes IFD de l’impôt à la source
+    /// (barème à tranche constante)
     /// * 3317 est arrondi à 3325
     /// * 3303 est arrondi à 3325
     /// * 3300 est arrondi à 3275
@@ -199,6 +184,7 @@ public enum TypeArrondi {
     /**************************************************/
 
     private final BigDecimal precision;
+
     private final RoundingMode mode;
     private final int scale;
     private final BigDecimal offset;
@@ -225,13 +211,12 @@ public enum TypeArrondi {
      * aux cinq centimes, et un mode d'arrondi (arrondi au plus près, à la valeur supérieure ou inférieure)
      * @param precision la précision : 0.05 pour un arrondi aux cinq centimes par exemple
      * @param mode le mode d'arrondi i.e. au plus près, à la valeur supérieure ou inférieure
-     * @param nbChiffreApresVirgule le nombre de chiffre après la virgule du résultat. Par exemple, pour un 
+     * @param nbChiffreApresVirgule le nombre de chiffre après la virgule du résultat. Par exemple, pour un
      * arrondi à 10 cts près, on voudra 2 chiffres après la virgule
      */
     TypeArrondi(BigDecimal precision, RoundingMode mode, int nbChiffreApresVirgule) {
         this(precision, mode, nbChiffreApresVirgule, BigDecimal.ZERO);
     }
-
 
     TypeArrondi(BigDecimal precision, RoundingMode mode, int nbChiffreApresVirgule, BigDecimal offset) {
         this.precision = precision;
@@ -263,5 +248,4 @@ public enum TypeArrondi {
         BigDecimal normalise = montantAArrondirTranslate.divide(precision, PRECISION_ARRONDI, mode);
         return normalise.setScale(0, mode).multiply(precision).setScale(scale).add(offset);
     }
-
 }

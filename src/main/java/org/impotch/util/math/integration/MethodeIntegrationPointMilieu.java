@@ -14,16 +14,15 @@ package org.impotch.util.math.integration;
  * You should have received a copy of the GNU General Public License
  * along with impotch/util.  If not, see <http://www.gnu.org/licenses/>.
  */
-
 import org.impotch.util.math.Fonction;
 
 public class MethodeIntegrationPointMilieu implements MethodeIntegration {
 
-//	private double pas = 1.0;
-//	
-//	protected void setPas(double pas) {
-//		this.pas = pas;
-//	}
+    //	private double pas = 1.0;
+    //
+    //	protected void setPas(double pas) {
+    //		this.pas = pas;
+    //	}
 
     /* (non-Javadoc)
      * @see ch.ge.afc.calcul.math.integration.MethodeIntegration#integre(ch.ge.afc.calcul.math.Fonction, double, double)
@@ -36,5 +35,4 @@ public class MethodeIntegrationPointMilieu implements MethodeIntegration {
         }
         return somme;
     }
-
 }

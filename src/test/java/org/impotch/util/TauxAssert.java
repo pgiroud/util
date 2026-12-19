@@ -17,7 +17,6 @@
 package org.impotch.util;
 
 import java.math.BigDecimal;
-
 import org.assertj.core.api.AbstractAssert;
 import org.assertj.core.api.Assertions;
 import org.assertj.core.data.Offset;
@@ -55,15 +54,14 @@ public class TauxAssert extends AbstractAssert<TauxAssert, BigDecimal> {
             Assertions.assertThat(actual)
                     // TODO PGI Voir pourquoi il y a un problème quand on met des
                     // taux en %
-                    //.overridingErrorMessage("Le taux attendu devrait être %1$s mais est %2$s", taux, actualStr)
+                    // .overridingErrorMessage("Le taux attendu devrait être %1$s mais est %2$s", taux, actualStr)
                     .isEqualTo(tauxParse);
         } else {
             Assertions.assertThat(actual)
-                    //.overridingErrorMessage("Le taux attendu devrait être %1$s mais est %2$s", taux, actualStr)
+                    // .overridingErrorMessage("Le taux attendu devrait être %1$s mais est %2$s", taux, actualStr)
                     .isCloseTo(tauxParse, Offset.offset(tolerance));
         }
         return this;
-
     }
 
     public TauxAssert isEqualByComparingTo(String taux) {
@@ -80,19 +78,16 @@ public class TauxAssert extends AbstractAssert<TauxAssert, BigDecimal> {
 
         // use of existing Fest assertions but replacing the error message (format specifier are supported)
         Assertions.assertThat(actual)
-                //.overridingErrorMessage("Expected rate to be %s but was %s", taux, actualStr)
+                // .overridingErrorMessage("Expected rate to be %s but was %s", taux, actualStr)
                 .isEqualByComparingTo(tauxParse);
         return this;
-
     }
 
-//    public static Offset<BigDecimal>  offset(String tauxOffest) {
-//        return new Offset<BigDecimal>()
-//    }
+    //    public static Offset<BigDecimal>  offset(String tauxOffest) {
+    //        return new Offset<BigDecimal>()
+    //    }
 
     protected boolean isEqualTo(BigDecimal actual, BigDecimal expected, Offset<BigDecimal> offset) {
         return offset.value.compareTo(expected.subtract(actual).abs()) >= 0;
     }
-
-
 }
